@@ -1,13 +1,13 @@
-import axios from 'axios';
+import axios from "axios";
 
-const instance = axios.create({
+const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
-instance.interceptors.response.use(
+api.interceptors.response.use(
   (response) => response,
   (error) => {
     console.error("API Error:", error?.response || error);
@@ -15,4 +15,4 @@ instance.interceptors.response.use(
   }
 );
 
-export default instance;
+export default api;
